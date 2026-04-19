@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — Reviox AI</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+<div class="dash-wrap">
+  <aside class="dash-sidebar">
+    <a href="../index.html" class="sidebar-logo">
+      <img src="../assets/logo.png" alt="Reviox AI" />
+      <span class="sidebar-logo-text">Admin</span>
+    </a>
+    <nav class="sidebar-nav">
+      <button class="sidebar-btn active" data-tab="tab-users"    onclick="switchTab('tab-users')">   <span class="sidebar-icon">👥</span> Users</button>
+      <button class="sidebar-btn"        data-tab="tab-revenue"  onclick="switchTab('tab-revenue')"> <span class="sidebar-icon">💰</span> Revenue</button>
+      <button class="sidebar-btn"        data-tab="tab-settings2"onclick="switchTab('tab-settings2')"><span class="sidebar-icon">⚙️</span> Settings</button>
+    </nav>
+    <a href="../index.html" class="sidebar-btn" style="margin-top:auto;text-decoration:none">← Back to Site</a>
+  </aside>
+
+  <main class="dash-main">
+
+    <!-- USERS TAB -->
+    <div class="dash-tab active" id="tab-users">
+      <h2 class="dash-title">Admin Dashboard</h2>
+      <p class="dash-sub">Manage all users, subscriptions, and platform settings</p>
+
+      <div class="stats-grid">
+        <div class="glass stat-card"><div class="stat-icon">👥</div><div class="stat-val" style="color:var(--blue)">342</div><div class="stat-label">Total Users</div></div>
+        <div class="glass stat-card"><div class="stat-icon">💳</div><div class="stat-val" style="color:var(--cyan)">289</div><div class="stat-label">Active Subs</div></div>
+        <div class="glass stat-card"><div class="stat-icon">💰</div><div class="stat-val" style="color:var(--gold)">24,830</div><div class="stat-label">Revenue (AED)</div></div>
+        <div class="glass stat-card"><div class="stat-icon">⏳</div><div class="stat-val" style="color:var(--violet)">12</div><div class="stat-label">Pending</div></div>
+      </div>
+
+      <div class="glass section-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+          <div class="card-title" style="margin:0">User Management</div>
+          <input type="text" class="form-input" placeholder="Search users…" style="width:200px;margin:0;padding:8px 14px" oninput="filterUsers(this.value)" />
+        </div>
+        <div style="overflow-x:auto">
+          <table id="users-table">
+            <thead><tr><th>Business</th><th>Email</th><th>Plan</th><th>Status</th><th>Scans</th><th>Action</th></tr></thead>
+            <tbody>
+              <tr><td class="name">Al Barsha Cafe</td><td>albarsha@gmail.com</td><td>Premium</td><td><span class="status-badge status-active">Active</span></td><td>892</td><td><button class="action-btn" style="background:rgba(255,107,107,.1);border:1px solid rgba(255,107,107,.3);color:var(--red)" onclick="toggleUser(this,this.closest('tr'))">Suspend</button></td></tr>
+              <tr><td class="name">Dubai Dental Clinic</td><td>dubaidental@gmail.com</td><td>Standard</td><td><span class="status-badge status-active">Active</span></td><td>341</td><td><button class="action-btn" style="background:rgba(255,107,107,.1);border:1px solid rgba(255,107,107,.3);color:var(--red)" onclick="toggleUser(this,this.closest('tr'))">Suspend</button></td></tr>
+              <tr><td class="name">Marina Gym</td><td>marinagym@gmail.com</td><td>Basic</td><td><span class="status-badge status-active">Active</span></td><td>127</td><td><button class="action-btn" style="background:rgba(255,107,107,.1);border:1px solid rgba(255,107,107,.3);color:var(--red)" onclick="toggleUser(this,this.closest('tr'))">Suspend</button></td></tr>
+              <tr><td class="name">Palm Auto Wash</td><td>palmwash@gmail.com</td><td>Premium</td><td><span class="status-badge status-suspended">Suspended</span></td><td>0</td><td><button class="action-btn" style="background:rgba(0,224,255,.1);border:1px solid rgba(0,224,255,.3);color:var(--cyan)" onclick="toggleUser(this,this.closest('tr'))">Unsuspend</button></td></tr>
+              <tr><td class="name">Jumeirah Spa</td><td>jspa@gmail.com</td><td>Standard</td><td><span class="status-badge status-trial">Trial</span></td><td>23</td><td><button class="action-btn" style="background:rgba(255,107,107,.1);border:1px solid rgba(255,107,107,.3);color:var(--red)" onclick="toggleUser(this,this.closest('tr'))">Suspend</button></td></tr>
+              <tr><td class="name">Downtown Bakery</td><td>dtbakery@gmail.com</td><td>Basic</td><td><span class="status-badge status-active">Active</span></td><td>88</td><td><button class="action-btn" style="background:rgba(255,107,107,.1);border:1px solid rgba(255,107,107,.3);color:var(--red)" onclick="toggleUser(this,this.closest('tr'))">Suspend</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- REVENUE TAB -->
+    <div class="dash-tab" id="tab-revenue" style="display:none">
+      <h2 class="dash-title">Revenue Overview</h2>
+      <p class="dash-sub">Subscription and payment tracking</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-bottom:24px">
+        <div class="glass stat-card"><div class="stat-icon">💰</div><div class="stat-val" style="color:var(--gold)">AED 24,830</div><div class="stat-label">Total Revenue</div></div>
+        <div class="glass stat-card"><div class="stat-icon">📅</div><div class="stat-val" style="color:var(--cyan)">AED 4,902</div><div class="stat-label">This Month</div></div>
+        <div class="glass stat-card"><div class="stat-icon">📈</div><div class="stat-val" style="color:var(--blue)">+18%</div><div class="stat-label">Growth MoM</div></div>
+      </div>
+      <div class="glass section-card">
+        <div class="card-title">Plan Breakdown</div>
+        <table>
+          <thead><tr><th>Plan</th><th>Price</th><th>Subscribers</th><th>Monthly Revenue</th></tr></thead>
+          <tbody>
+            <tr><td class="name">Basic</td><td>AED 49</td><td>142</td><td style="color:var(--gold)">AED 6,958</td></tr>
+            <tr><td class="name">Standard</td><td>AED 69</td><td>98</td><td style="color:var(--gold)">AED 6,762</td></tr>
+            <tr><td class="name">Premium</td><td>AED 99</td><td>49</td><td style="color:var(--gold)">AED 4,851</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- SETTINGS TAB -->
+    <div class="dash-tab" id="tab-settings2" style="display:none">
+      <h2 class="dash-title">Platform Settings</h2>
+      <p class="dash-sub">Configure global platform options</p>
+      <div class="glass section-card" style="max-width:560px">
+        <div class="card-title">Feature Flags</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.06)"><span style="color:rgba(234,242,255,.7)">WhatsApp Integration</span><button class="action-btn" style="background:rgba(0,224,255,.14);border:1px solid rgba(0,224,255,.3);color:var(--cyan)">ON</button></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.06)"><span style="color:rgba(234,242,255,.7)">SMS Requests</span><button class="action-btn" style="background:rgba(0,224,255,.14);border:1px solid rgba(0,224,255,.3);color:var(--cyan)">ON</button></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0"><span style="color:rgba(234,242,255,.7)">Multi-language AI</span><button class="action-btn" style="background:rgba(0,224,255,.14);border:1px solid rgba(0,224,255,.3);color:var(--cyan)">ON</button></div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script src="../js/dashboard.js"></script>
+<script>
+function filterUsers(val) {
+  document.querySelectorAll('#users-table tbody tr').forEach(row => {
+    row.style.display = row.textContent.toLowerCase().includes(val.toLowerCase()) ? '' : 'none';
+  });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up — Reviox AI</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+<div class="page-wrap">
+  <div class="page-glow" style="background:radial-gradient(ellipse 50% 40% at 50% 50%,rgba(106,92,255,.07) 0%,transparent 70%)"></div>
+
+  <div style="width:100%;max-width:460px;position:relative">
+    <!-- Logo -->
+    <div style="text-align:center;margin-bottom:32px">
+      <a href="../index.html" style="display:inline-flex;align-items:center;gap:10px;margin-bottom:8px;text-decoration:none">
+        <img src="../assets/logo.png" alt="Reviox AI" style="height:42px;mix-blend-mode:screen;filter:brightness(1.1)" />
+        <span style="font-family:var(--font-display);font-weight:700;font-size:18px;background:linear-gradient(135deg,#1EA7FF,#00E0FF);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Reviox AI</span>
+      </a>
+      <p style="color:rgba(234,242,255,.4);font-size:13px">Create your free account</p>
+    </div>
+
+    <div class="glass auth-card">
+      <div class="tab-switch">
+        <button onclick="window.location.href='login.html'">Log In</button>
+        <button class="active" data-tab="signup">Sign Up</button>
+      </div>
+
+      <!-- Signup form -->
+      <div id="auth-signup">
+        <div id="signup-err" class="error-box" style="display:none"></div>
+
+        <label class="form-label">Business Name</label>
+        <input type="text" id="su-business" class="form-input" placeholder="Al Barsha Cafe" />
+
+        <label class="form-label">Email Address</label>
+        <input type="email" id="su-email" class="form-input" placeholder="you@business.com" />
+
+        <label class="form-label">Password</label>
+        <input type="password" id="su-pass" class="form-input" placeholder="••••••••" />
+
+        <label class="form-label">Confirm Password</label>
+        <input type="password" id="su-confirm" class="form-input" placeholder="••••••••" />
+
+        <button class="btn btn-primary" onclick="handleSignup()" style="width:100%;font-size:15px;margin-top:8px">Create Account</button>
+
+        <p style="text-align:center;margin-top:16px;color:rgba(234,242,255,.3);font-size:11px;line-height:1.7">
+          By signing up you agree to Reviox AI's Terms of Service and Privacy Policy.
+        </p>
+        <p style="text-align:center;margin-top:12px;color:rgba(234,242,255,.4);font-size:13px">
+          Already have an account? <a href="login.html" style="color:var(--blue)">Log in</a>
+        </p>
+      </div>
+
+      <!-- Email verification step -->
+      <div id="verify-panel" style="display:none;text-align:center;padding:20px 0">
+        <div style="font-size:56px;margin-bottom:20px">📧</div>
+        <h3 style="font-family:var(--font-display);font-size:16px;color:var(--light);margin-bottom:12px">Verify Your Email</h3>
+        <p style="color:rgba(234,242,255,.55);font-size:13px;line-height:1.8;margin-bottom:28px">
+          We've sent a verification link to your email. Click it to activate your account and access your dashboard.
+        </p>
+        <a href="dashboard.html" class="btn btn-primary">Open Dashboard →</a>
+        <br/><br/>
+        <a href="#" onclick="document.getElementById('auth-signup').style.display='block';document.getElementById('verify-panel').style.display='none'" style="color:rgba(234,242,255,.4);font-size:12px">← Back to form</a>
+      </div>
+    </div>
+
+    <p style="text-align:center;margin-top:20px">
+      <a href="../index.html" style="color:rgba(234,242,255,.35);font-size:12px">← Back to website</a>
+    </p>
+  </div>
+</div>
+
+<a href="https://wa.me/971529682123" target="_blank" id="wa-float" title="Chat on WhatsApp">💬</a>
+<script src="../js/dashboard.js"></script>
+</body>
+</html>

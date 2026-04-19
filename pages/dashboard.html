@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Client Dashboard — Reviox AI</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+<div class="dash-wrap">
+
+  <!-- Sidebar -->
+  <aside class="dash-sidebar">
+    <a href="../index.html" class="sidebar-logo">
+      <img src="../assets/logo.png" alt="Reviox AI" />
+      <span class="sidebar-logo-text">Reviox AI</span>
+    </a>
+    <nav class="sidebar-nav">
+      <button class="sidebar-btn active" data-tab="tab-overview" onclick="switchTab('tab-overview')"><span class="sidebar-icon">📊</span> Overview</button>
+      <button class="sidebar-btn" data-tab="tab-qr" onclick="switchTab('tab-qr')"><span class="sidebar-icon">📲</span> QR Code</button>
+      <button class="sidebar-btn" data-tab="tab-reviews" onclick="switchTab('tab-reviews')"><span class="sidebar-icon">⭐</span> Reviews</button>
+      <button class="sidebar-btn" data-tab="tab-analytics" onclick="switchTab('tab-analytics')"><span class="sidebar-icon">📈</span> Analytics</button>
+      <button class="sidebar-btn" data-tab="tab-settings" onclick="switchTab('tab-settings')"><span class="sidebar-icon">⚙️</span> Settings</button>
+    </nav>
+    <button class="sidebar-btn" onclick="window.location.href='../index.html'" style="margin-top:auto">← Log Out</button>
+  </aside>
+
+  <!-- Main content -->
+  <main class="dash-main">
+
+    <!-- OVERVIEW TAB -->
+    <div class="dash-tab active" id="tab-overview">
+      <h2 class="dash-title">Welcome back 👋</h2>
+      <p class="dash-sub">Here's how your business is performing today</p>
+
+      <div class="stats-grid">
+        <div class="glass stat-card"><div class="stat-icon">📡</div><div class="stat-val" style="color:var(--blue)" id="d-scans">1,247</div><div class="stat-label">Total Scans</div></div>
+        <div class="glass stat-card"><div class="stat-icon">⭐</div><div class="stat-val" style="color:var(--gold)" id="d-reviews">893</div><div class="stat-label">Reviews Generated</div></div>
+        <div class="glass stat-card"><div class="stat-icon">🚀</div><div class="stat-val" style="color:var(--cyan)" id="d-clicks">777</div><div class="stat-label">Google Redirects</div></div>
+        <div class="glass stat-card"><div class="stat-icon">🔒</div><div class="stat-val" style="color:var(--violet)" id="d-private">116</div><div class="stat-label">Private Feedback</div></div>
+      </div>
+
+      <div class="glass section-card">
+        <div class="card-title">Positive Review Rate</div>
+        <div style="display:flex;justify-content:space-between;margin-bottom:10px">
+          <span style="color:rgba(234,242,255,.6);font-size:13px">87% of reviews redirected to Google</span>
+          <span style="color:var(--cyan);font-weight:700">87%</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" style="width:87%"></div></div>
+        <p style="color:rgba(234,242,255,.35);font-size:12px;margin-top:10px">Industry average is 62%</p>
+      </div>
+
+      <div class="glass section-card">
+        <div class="card-title">Recent Feedback</div>
+        <div class="feedback-row" style="border-bottom:1px solid rgba(255,255,255,.05)"><div class="avatar">S</div><div style="flex:1"><div style="color:var(--light);font-size:13px;font-weight:600">Sarah M. <span style="color:var(--gold);font-size:11px">★★★★★</span></div><div style="color:rgba(234,242,255,.45);font-size:12px">Absolutely exceptional service!</div></div><span style="color:rgba(234,242,255,.25);font-size:11px">3m</span></div>
+        <div class="feedback-row" style="border-bottom:1px solid rgba(255,255,255,.05)"><div class="avatar">A</div><div style="flex:1"><div style="color:var(--light);font-size:13px;font-weight:600">Ahmed K. <span style="color:var(--gold);font-size:11px">★★★★★</span></div><div style="color:rgba(234,242,255,.45);font-size:12px">Outstanding experience from start to finish.</div></div><span style="color:rgba(234,242,255,.25);font-size:11px">9m</span></div>
+        <div class="feedback-row" style="border-bottom:1px solid rgba(255,255,255,.05)"><div class="avatar">P</div><div style="flex:1"><div style="color:var(--light);font-size:13px;font-weight:600">Priya S. <span style="color:var(--gold);font-size:11px">★★★★☆</span></div><div style="color:rgba(234,242,255,.45);font-size:12px">Really pleased with my visit. Great team!</div></div><span style="color:rgba(234,242,255,.25);font-size:11px">17m</span></div>
+        <div class="feedback-row" style="border-bottom:1px solid rgba(255,255,255,.05)"><div class="avatar">J</div><div style="flex:1"><div style="color:var(--light);font-size:13px;font-weight:600">James R. <span style="color:var(--gold);font-size:11px">★★★★★</span></div><div style="color:rgba(234,242,255,.45);font-size:12px">Five stars. Will definitely return!</div></div><span style="color:rgba(234,242,255,.25);font-size:11px">25m</span></div>
+        <div class="feedback-row"><div class="avatar private">L</div><div style="flex:1"><div style="color:var(--light);font-size:13px;font-weight:600">Liu W. <span style="color:var(--red);font-size:11px">★★☆☆☆</span> <span style="color:var(--red);background:rgba(255,107,107,.1);font-size:9px;padding:2px 6px;border-radius:4px">PRIVATE</span></div><div style="color:rgba(234,242,255,.45);font-size:12px">Service was slow today. (Private feedback)</div></div><span style="color:rgba(234,242,255,.25);font-size:11px">31m</span></div>
+      </div>
+    </div>
+
+    <!-- QR CODE TAB -->
+    <div class="dash-tab" id="tab-qr" style="display:none">
+      <h2 class="dash-title">Your QR Code</h2>
+      <p class="dash-sub">Generate, download, and display your unique review QR code</p>
+      <div class="glass section-card" style="max-width:500px;text-align:center;padding:40px">
+        <div id="qr-output">
+          <div style="font-size:64px;margin-bottom:16px">📲</div>
+          <h3 style="font-family:var(--font-display);font-size:16px;color:var(--light);margin-bottom:12px">Generate Your QR Code</h3>
+          <p style="color:rgba(234,242,255,.5);font-size:13px;margin-bottom:28px;line-height:1.7">Your unique QR code links customers directly to your AI-powered review flow. Print it on your counter, menu, or receipt.</p>
+          <button class="btn btn-primary" onclick="generateQR()">Generate QR Code</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- REVIEWS TAB -->
+    <div class="dash-tab" id="tab-reviews" style="display:none">
+      <h2 class="dash-title">All Reviews</h2>
+      <p class="dash-sub">Complete history of customer reviews and feedback</p>
+      <div class="glass section-card">
+        <table>
+          <thead><tr><th>Customer</th><th>Rating</th><th>Review</th><th>Type</th><th>Time</th></tr></thead>
+          <tbody>
+            <tr><td class="name">Sarah M.</td><td style="color:var(--gold)">★★★★★</td><td style="max-width:280px;color:rgba(234,242,255,.7)">Absolutely exceptional service!</td><td><span class="status-badge status-active">Google</span></td><td style="color:rgba(234,242,255,.35)">3m ago</td></tr>
+            <tr><td class="name">Ahmed K.</td><td style="color:var(--gold)">★★★★★</td><td style="max-width:280px;color:rgba(234,242,255,.7)">Outstanding experience from start to finish.</td><td><span class="status-badge status-active">Google</span></td><td style="color:rgba(234,242,255,.35)">9m ago</td></tr>
+            <tr><td class="name">Priya S.</td><td style="color:var(--gold)">★★★★☆</td><td style="max-width:280px;color:rgba(234,242,255,.7)">Really pleased with my visit. Great team!</td><td><span class="status-badge status-active">Google</span></td><td style="color:rgba(234,242,255,.35)">17m ago</td></tr>
+            <tr><td class="name">Liu W.</td><td style="color:var(--red)">★★☆☆☆</td><td style="max-width:280px;color:rgba(234,242,255,.7)">Service was a bit slow today.</td><td><span class="status-badge status-suspended">Private</span></td><td style="color:rgba(234,242,255,.35)">31m ago</td></tr>
+            <tr><td class="name">James R.</td><td style="color:var(--gold)">★★★★★</td><td style="max-width:280px;color:rgba(234,242,255,.7)">Five stars without hesitation. Will return!</td><td><span class="status-badge status-active">Google</span></td><td style="color:rgba(234,242,255,.35)">25m ago</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ANALYTICS TAB -->
+    <div class="dash-tab" id="tab-analytics" style="display:none">
+      <h2 class="dash-title">Analytics</h2>
+      <p class="dash-sub">Deep insights into your review performance</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+        <div class="glass section-card">
+          <div class="card-title">Review Conversion Rate</div>
+          <div style="font-family:var(--font-display);font-size:36px;color:var(--blue);margin-bottom:8px">71.6%</div>
+          <p style="color:rgba(234,242,255,.4);font-size:13px">of scans result in a submitted review</p>
+          <div class="progress-bar" style="margin-top:16px"><div class="progress-fill" style="width:71.6%"></div></div>
+        </div>
+        <div class="glass section-card">
+          <div class="card-title">Average Star Rating</div>
+          <div style="font-family:var(--font-display);font-size:36px;color:var(--gold);margin-bottom:8px">4.7 ★</div>
+          <p style="color:rgba(234,242,255,.4);font-size:13px">across all reviews this month</p>
+          <div class="progress-bar" style="margin-top:16px"><div class="progress-fill" style="width:94%;background:linear-gradient(90deg,var(--gold),#FFB300)"></div></div>
+        </div>
+        <div class="glass section-card">
+          <div class="card-title">Peak Scan Times</div>
+          <div style="color:rgba(234,242,255,.6);font-size:13px;line-height:2">
+            <div style="display:flex;justify-content:space-between"><span>12:00 – 14:00</span><span style="color:var(--blue)">326 scans</span></div>
+            <div style="display:flex;justify-content:space-between"><span>19:00 – 21:00</span><span style="color:var(--blue)">287 scans</span></div>
+            <div style="display:flex;justify-content:space-between"><span>08:00 – 10:00</span><span style="color:var(--blue)">198 scans</span></div>
+          </div>
+        </div>
+        <div class="glass section-card">
+          <div class="card-title">Language Breakdown</div>
+          <div style="color:rgba(234,242,255,.6);font-size:13px;line-height:2">
+            <div style="display:flex;justify-content:space-between"><span>English</span><span style="color:var(--cyan)">58%</span></div>
+            <div style="display:flex;justify-content:space-between"><span>Arabic</span><span style="color:var(--cyan)">27%</span></div>
+            <div style="display:flex;justify-content:space-between"><span>Hindi</span><span style="color:var(--cyan)">15%</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SETTINGS TAB -->
+    <div class="dash-tab" id="tab-settings" style="display:none">
+      <h2 class="dash-title">Account Settings</h2>
+      <p class="dash-sub">Manage your business info and subscription</p>
+      <div class="glass section-card" style="max-width:560px">
+        <div class="card-title">Business Info</div>
+        <label class="form-label">Business Name</label>
+        <input type="text" class="form-input" placeholder="Al Barsha Cafe" />
+        <label class="form-label">Google Business URL</label>
+        <input type="url" class="form-input" placeholder="https://g.page/your-business" />
+        <label class="form-label">Phone Number</label>
+        <input type="tel" class="form-input" placeholder="+971 52 000 0000" />
+        <button class="btn btn-primary" style="margin-top:8px">Save Changes</button>
+      </div>
+      <div class="glass section-card" style="max-width:560px;margin-top:20px">
+        <div class="card-title">Current Plan</div>
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <div style="color:var(--blue);font-weight:700;font-size:16px">Standard Plan</div>
+            <div style="color:rgba(234,242,255,.4);font-size:12px;margin-top:4px">AED 69/month · Renews Apr 18, 2027</div>
+          </div>
+          <a href="../index.html#pricing" class="btn btn-secondary" style="font-size:13px">Upgrade</a>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script src="../js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Log In — Reviox AI</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+<div class="page-wrap">
+  <div class="page-glow"></div>
+
+  <div style="width:100%;max-width:440px;position:relative">
+    <!-- Logo -->
+    <div style="text-align:center;margin-bottom:32px">
+      <a href="../index.html" style="display:inline-flex;align-items:center;gap:10px;margin-bottom:8px;text-decoration:none">
+        <img src="../assets/logo.png" alt="Reviox AI" style="height:42px;mix-blend-mode:screen;filter:brightness(1.1)" />
+        <span style="font-family:var(--font-display);font-weight:700;font-size:18px;background:linear-gradient(135deg,#1EA7FF,#00E0FF);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Reviox AI</span>
+      </a>
+      <p style="color:rgba(234,242,255,.4);font-size:13px">Sign in to your account</p>
+    </div>
+
+    <div class="glass auth-card">
+      <!-- Tab switch -->
+      <div class="tab-switch">
+        <button class="active" data-tab="login" onclick="switchAuth('login')">Log In</button>
+        <button data-tab="signup" onclick="window.location.href='signup.html'">Sign Up</button>
+      </div>
+
+      <!-- Login form -->
+      <div id="auth-login">
+        <div id="login-err" class="error-box" style="display:none"></div>
+
+        <label class="form-label">Email Address</label>
+        <input type="email" id="login-email" class="form-input" placeholder="you@business.com" />
+
+        <label class="form-label">Password</label>
+        <input type="password" id="login-pass" class="form-input" placeholder="••••••••" />
+
+        <div style="text-align:right;margin-top:-6px;margin-bottom:24px">
+          <a href="#" style="color:var(--blue);font-size:12px">Forgot password?</a>
+        </div>
+
+        <button class="btn btn-primary" onclick="handleLogin()" style="width:100%;font-size:15px">Log In</button>
+
+        <p style="text-align:center;margin-top:22px;color:rgba(234,242,255,.4);font-size:13px">
+          Don't have an account?
+          <a href="signup.html" style="color:var(--blue)">Sign up free</a>
+        </p>
+      </div>
+    </div>
+
+    <p style="text-align:center;margin-top:20px">
+      <a href="../index.html" style="color:rgba(234,242,255,.35);font-size:12px">← Back to website</a>
+    </p>
+  </div>
+</div>
+
+<a href="https://wa.me/971529682123" target="_blank" id="wa-float" title="Chat on WhatsApp">💬</a>
+<script src="../js/dashboard.js"></script>
+</body>
+</html>

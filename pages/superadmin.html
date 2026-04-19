@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Super Admin — Reviox AI</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+<div style="min-height:100vh;background:var(--bg1);padding:40px 24px;font-family:var(--font-body)">
+  <div style="max-width:1000px;margin:0 auto">
+
+    <!-- Header -->
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:32px;flex-wrap:wrap;gap:16px">
+      <div>
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:6px">
+          <a href="../index.html" style="display:flex;align-items:center;gap:8px;text-decoration:none">
+            <img src="../assets/logo.png" alt="Reviox AI" style="height:32px;mix-blend-mode:screen;filter:brightness(1.1)" />
+          </a>
+          <h2 style="font-family:var(--font-display);font-size:20px;color:var(--light);margin:0">Super Admin Panel</h2>
+          <span style="background:rgba(255,100,100,.12);border:1px solid rgba(255,100,100,.3);color:var(--red);font-size:10px;padding:3px 10px;border-radius:50px;font-weight:700">RESTRICTED</span>
+        </div>
+        <p style="color:rgba(234,242,255,.4);font-size:13px">Full platform control — handle with care</p>
+      </div>
+      <a href="../index.html" class="btn btn-secondary" style="font-size:13px">← Back to Site</a>
+    </div>
+
+    <!-- Stats -->
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-bottom:28px">
+      <div class="glass stat-card"><div class="stat-icon">👥</div><div class="stat-val" style="color:var(--cyan)">342</div><div class="stat-label">Platform Users</div></div>
+      <div class="glass stat-card"><div class="stat-icon">💰</div><div class="stat-val" style="color:var(--cyan)">AED 24,830</div><div class="stat-label">Total Revenue</div></div>
+      <div class="glass stat-card"><div class="stat-icon">💳</div><div class="stat-val" style="color:var(--cyan)">289</div><div class="stat-label">Active Plans</div></div>
+      <div class="glass stat-card"><div class="stat-icon">💚</div><div class="stat-val" style="color:var(--cyan)">99.9%</div><div class="stat-label">System Health</div></div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:24px">
+
+      <!-- Plan Management -->
+      <div class="glass section-card">
+        <div class="card-title">Plan Management</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+          <div><div style="color:var(--light);font-size:13px;font-weight:600">Basic</div><div style="color:rgba(234,242,255,.35);font-size:11px">AED 49/mo · 142 users</div></div>
+          <button class="action-btn" style="background:rgba(30,167,255,.1);border:1px solid rgba(30,167,255,.25);color:var(--blue)">Edit</button>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+          <div><div style="color:var(--light);font-size:13px;font-weight:600">Standard</div><div style="color:rgba(234,242,255,.35);font-size:11px">AED 69/mo · 98 users</div></div>
+          <button class="action-btn" style="background:rgba(30,167,255,.1);border:1px solid rgba(30,167,255,.25);color:var(--blue)">Edit</button>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 0">
+          <div><div style="color:var(--light);font-size:13px;font-weight:600">Premium</div><div style="color:rgba(234,242,255,.35);font-size:11px">AED 99/mo · 49 users</div></div>
+          <button class="action-btn" style="background:rgba(30,167,255,.1);border:1px solid rgba(30,167,255,.25);color:var(--blue)">Edit</button>
+        </div>
+      </div>
+
+      <!-- System Controls -->
+      <div class="glass section-card">
+        <div class="card-title">System Controls</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+          <span style="color:rgba(234,242,255,.75);font-size:13px">Maintenance Mode <span style="color:var(--red);font-size:10px">⚠ Caution</span></span>
+          <button id="ctrl-maintenance" class="action-btn" style="background:rgba(255,107,107,.12);border:1px solid rgba(255,107,107,.3);color:var(--red)" onclick="toggleControl('maintenance')">OFF</button>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+          <span style="color:rgba(234,242,255,.75);font-size:13px">New Registrations</span>
+          <button id="ctrl-registrations" class="action-btn" style="background:rgba(0,224,255,.14);border:1px solid rgba(0,224,255,.3);color:var(--cyan)" onclick="toggleControl('registrations')">ON</button>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+          <span style="color:rgba(234,242,255,.75);font-size:13px">Payment Gateway</span>
+          <button id="ctrl-payments" class="action-btn" style="background:rgba(0,224,255,.14);border:1px solid rgba(0,224,255,.3);color:var(--cyan)" onclick="toggleControl('payments')">ON</button>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:13px 0">
+          <span style="color:rgba(234,242,255,.75);font-size:13px">Email Service</span>
+          <button id="ctrl-email" class="action-btn" style="background:rgba(0,224,255,.14);border:1px solid rgba(0,224,255,.3);color:var(--cyan)" onclick="toggleControl('email')">ON</button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Danger Zone -->
+    <div class="glass section-card" style="border-color:rgba(255,107,107,.2)!important">
+      <div class="card-title" style="color:var(--red)">⚠ Danger Zone</div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <button class="action-btn" style="padding:10px 20px;background:rgba(255,107,107,.08);border:1px solid rgba(255,107,107,.25);color:var(--red)">Clear All Sessions</button>
+        <button class="action-btn" style="padding:10px 20px;background:rgba(255,107,107,.08);border:1px solid rgba(255,107,107,.25);color:var(--red)">Reset Analytics</button>
+        <button class="action-btn" style="padding:10px 20px;background:rgba(255,107,107,.08);border:1px solid rgba(255,107,107,.25);color:var(--red)">Export All Data</button>
+        <button class="action-btn" style="padding:10px 20px;background:rgba(255,107,107,.08);border:1px solid rgba(255,107,107,.25);color:var(--red)">Purge Cache</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="../js/dashboard.js"></script>
+</body>
+</html>
